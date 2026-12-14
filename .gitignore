@@ -1,0 +1,16 @@
+# Build products and local editor settings
+build/
+cmake-build-*/
+*.exe
+*.o
+*.obj
+*.pdb
+.vscode/
+__pycache__/
+
+# Generated replay tapes, journals, and benchmark outputs
+/replay_events*.csv
+/journal*.txt
+/metrics*.csv
+/benchmark_*.txt
+/comparison_*.csv

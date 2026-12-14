@@ -1,0 +1,19 @@
+C++20 replay lab — Linux GCC 14.2.0, -O3 -Wall -Wextra -Wpedantic.
+Built baseline with baseline header/source and V2 with the reusable-buffer API.
+
+100,000 generated events, seed 42:
+  Both: trades 70,069; matched volume 910,384; successful cancels 1,414; rejections 0; active 6,948.
+  Byte-identical complete journals and metrics CSVs; both final invariant checks passed.
+  Journal SHA-256 (Linux newline format): a48ed3ac9b8a689bd467e2c745b1b04ee4f6e6846694b8bc197c3b4c5b737a3b
+
+1,000,000 generated events, seed 99:
+  Both: trades 697,420; matched volume 9,080,978; successful cancels 14,567; rejections 0; active 73,765.
+  Byte-identical complete journals and metrics CSVs; both final invariant checks passed.
+  Journal SHA-256 (Linux newline format): 166d2fc3e2c9f7f87f3e116e81885888d590b201679e2e027daca74c15c7e4b9
+
+10-event edge-case stream: duplicate ID, invalid quantity, partial fill, successful and unsuccessful cancellation, market IOC, crossing limit.
+  Both: trades 3; matched volume 20; successful cancels 1; rejections 2; active 0.
+  Complete journals and metrics byte-identical; final invariants passed.
+Malformed non-contiguous event sequence correctly rejected.
+Dashboard JavaScript passed node --check. Browser launch unavailable in local environment; visual verification pending on Windows.
+Hashes are OS newline-format dependent; compare files generated on the same machine rather than comparing Windows hashes to these.

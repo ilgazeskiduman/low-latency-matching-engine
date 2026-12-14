@@ -1,0 +1,26 @@
+V2 local validation
+Compiler: GCC 14.2.0; Linux x86_64
+Release: -std=c++20 -O3 -DNDEBUG -Wall -Wextra -Wpedantic
+12/12 tests passed, including 20,000 reference-model operations.
+ASan and UBSan: 12/12 tests passed; no report with leak detection disabled.
+Leak detection is unverified because the execution environment does not support it.
+CMake configuration and Windows scripts supplied but not executed locally.
+V1 engine source/header preserved exactly for reproducible comparison.
+Three synthetic workloads compared, 5 runs per version, rotating run order.
+Replay total checks passed across variants. Raw CSVs under evidence/.
+These are development environment results; user must reproduce on Windows.
+
+Consolidated portfolio release — 14 December 2026
+GCC 14.2.0 (Linux x86_64), C++20, -O3 -DNDEBUG -Wall -Wextra -Wpedantic.
+All seven targets rebuilt with build.sh; 12/12 test groups passed.
+1,000,000 synthetic event replay (seed 99, interval 1000):
+  Both engines: 697420 trades; volume 9080978; successful cancels 14567;
+  rejections 0; active 73765. Both final book invariants passed.
+  Byte-identical complete journals and metrics CSVs.
+10-event edge-case replay: byte-identical journals and metrics; invariant
+  checks passed; 3 trades, volume 20, 1 successful cancel, 2 rejections.
+Matching engine, baseline, tests and benchmark code preserved from V2.
+Windows measurements and replay evidence are separately documented under
+evidence/. New CMake replay targets and CTest script are included but CMake
+was unavailable in this environment; remote CI and the release's amended
+PowerShell build script have not been executed yet.
